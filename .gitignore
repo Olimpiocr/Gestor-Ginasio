@@ -1,0 +1,35 @@
+# --- Configuração local (credenciais de cada membro do grupo) ---
+configure.local.php
+.env
+.env.*
+!.env.example
+
+# --- Dependências ---
+/vendor/
+/node_modules/
+
+# --- Uploads, logs e cache gerados em runtime ---
+/uploads/*
+!/uploads/.gitkeep
+*.log
+/logs/
+/cache/
+/tmp/
+
+# --- Dumps de base de dados locais ---
+*.sql.bak
+*.dump
+
+# --- IDE / editores ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Claude Code (definições locais) ---
+.claude/settings.local.json
