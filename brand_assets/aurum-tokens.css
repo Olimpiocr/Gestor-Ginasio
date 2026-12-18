@@ -1,0 +1,17 @@
+/* Aurum Athletic Club — tokens de cor e tipografia */
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;600;700&family=Marcellus&display=swap');
+
+:root {
+  --aurum-navy: #1F2A44;
+  --aurum-warm-beige: #E8DCC8;
+  --aurum-soft-gold: #C6A75E;
+  --aurum-navy-900: #141B2D;
+  --aurum-navy-700: #2E3B5C;
+  --aurum-beige-50: #F7F2EA;
+  --aurum-gold-300: #DCC68F;
+  --aurum-sucesso: #4F8A6B;
+  --aurum-erro: #B5523F;
+
+  --aurum-font-display: 'Antonio', sans-serif; /* títulos, etiquetas, botões (maiúsculas) */
+  --aurum-font-serif: 'Marcellus', serif;      /* wordmark, citações, texto corrido, campos */
+}
