@@ -1,0 +1,249 @@
+/* Página de login · Aurum Athletic Club (tokens em brand_assets/aurum-tokens.css) */
+:root {
+    --aurum-navy: #1F2A44;
+    --aurum-warm-beige: #E8DCC8;
+    --aurum-soft-gold: #C6A75E;
+    --aurum-navy-900: #141B2D;
+    --aurum-navy-700: #2E3B5C;
+    --aurum-beige-50: #F7F2EA;
+    --aurum-gold-300: #DCC68F;
+    --aurum-erro: #B5523F;
+
+    --aurum-font-display: 'Antonio', sans-serif;
+    --aurum-font-serif: 'Marcellus', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+.pagina-login {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 48px 64px 40px;
+    color: var(--aurum-beige-50);
+    font-family: var(--aurum-font-serif);
+    /* Coloca uma foto em assets/img/fundo-login.jpg para a usar como fundo. */
+    background:
+        linear-gradient(90deg, rgba(20, 27, 45, .92) 0%, rgba(20, 27, 45, .55) 45%, rgba(20, 27, 45, .35) 100%),
+        url('../img/fundo-login.jpg') center / cover no-repeat,
+        radial-gradient(ellipse at 75% 20%, rgba(198, 167, 94, .18), transparent 55%),
+        radial-gradient(ellipse at 20% 90%, rgba(46, 59, 92, .9), transparent 60%),
+        var(--aurum-navy-900);
+    background-attachment: fixed;
+}
+
+/* ---------- Topo e rodapé ---------- */
+.topo .logo { width: 205px; height: auto; display: block; }
+
+.rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+}
+.rodape p { margin: 0; }
+.lema { font-size: 22px; letter-spacing: .04em; color: var(--aurum-beige-50); }
+.copyright { font-size: 14px; color: var(--aurum-warm-beige); opacity: .85; }
+
+/* ---------- Cartão de vidro ---------- */
+.cartao {
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 480px);
+    margin: 32px 0;
+    padding: 48px 48px 40px;
+    border-radius: 22px;
+    background: rgba(46, 59, 92, .38);
+    border: 1px solid rgba(232, 220, 200, .28);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    backdrop-filter: blur(18px) saturate(120%);
+}
+
+.eyebrow {
+    margin: 0 0 14px;
+    font-size: 14px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--aurum-soft-gold);
+}
+
+.cartao h1 {
+    margin: 0;
+    font-family: var(--aurum-font-display);
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.subtitulo { margin: 6px 0 28px; font-size: 15px; color: var(--aurum-warm-beige); }
+
+.alerta {
+    margin: -8px 0 20px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    background: rgba(181, 82, 63, .22);
+    border: 1px solid rgba(181, 82, 63, .7);
+    color: #fff;
+}
+
+/* ---------- Campos ---------- */
+.etiqueta {
+    display: block;
+    margin: 0 0 8px;
+    font-family: var(--aurum-font-display);
+    font-size: 14px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--aurum-warm-beige);
+}
+
+.campo { position: relative; margin-bottom: 22px; }
+
+.campo input {
+    width: 100%;
+    height: 58px;
+    padding: 0 52px 0 50px;
+    border-radius: 10px;
+    border: 1px solid rgba(232, 220, 200, .35);
+    background: rgba(247, 242, 234, .1);
+    color: #fff;
+    font: 17px var(--aurum-font-serif);
+    transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.campo input::placeholder { color: rgba(232, 220, 200, .55); }
+.campo input:focus {
+    outline: none;
+    border-color: var(--aurum-soft-gold);
+    background: rgba(247, 242, 234, .14);
+    box-shadow: 0 0 0 3px rgba(198, 167, 94, .25);
+}
+
+.campo svg, .botao svg, .caixa svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.campo .icone {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    color: var(--aurum-warm-beige);
+    pointer-events: none;
+}
+
+.ver-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--aurum-warm-beige);
+    cursor: pointer;
+}
+.ver-password svg { width: 20px; height: 20px; }
+.ver-password:hover { color: #fff; }
+.ver-password:focus-visible { outline: 2px solid var(--aurum-soft-gold); }
+/* Por omissão a password está escondida: mostra o olho riscado. */
+.ver-password .olho-aberto { display: none; }
+.ver-password[aria-pressed="true"] .olho-aberto { display: block; }
+.ver-password[aria-pressed="true"] .olho-fechado { display: none; }
+
+/* ---------- Lembrar-me e recuperação ---------- */
+.linha-opcoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 4px 0 26px;
+    font-size: 15px;
+}
+
+.lembrar { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.lembrar input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.caixa {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    border: 1px solid rgba(232, 220, 200, .6);
+    color: var(--aurum-navy);
+}
+.caixa svg { width: 14px; height: 14px; stroke-width: 3; opacity: 0; }
+.lembrar input:checked + .caixa { background: var(--aurum-soft-gold); border-color: var(--aurum-soft-gold); }
+.lembrar input:checked + .caixa svg { opacity: 1; }
+.lembrar input:focus-visible + .caixa { outline: 2px solid var(--aurum-gold-300); outline-offset: 2px; }
+
+.link-dourado { color: var(--aurum-soft-gold); text-underline-offset: 3px; }
+.link-dourado:hover { color: var(--aurum-gold-300); }
+
+/* ---------- Botão ---------- */
+.botao {
+    width: 100%;
+    height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--aurum-soft-gold);
+    color: var(--aurum-navy);
+    font: 600 17px var(--aurum-font-display);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color .2s, transform .1s;
+}
+.botao svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.botao:hover { background: var(--aurum-gold-300); }
+.botao:active { transform: translateY(1px); }
+.botao:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.botao:disabled { opacity: .5; cursor: not-allowed; }
+
+.ajuda { margin: 26px 0 0; text-align: center; font-size: 15px; color: var(--aurum-warm-beige); }
+.ajuda a {
+    font-family: var(--aurum-font-display);
+    font-size: 16px;
+    color: #fff;
+    text-decoration: none;
+}
+.ajuda a:hover { color: var(--aurum-soft-gold); }
+
+/* ---------- Páginas simples (recuperar acesso, painel) ---------- */
+.cartao .texto { font-size: 16px; line-height: 1.6; color: var(--aurum-warm-beige); }
+.cartao .texto strong { color: #fff; font-weight: normal; }
+.cartao .botao { text-decoration: none; margin-top: 8px; }
+
+/* ---------- Ecrãs pequenos ---------- */
+@media (max-width: 640px) {
+    .pagina-login { padding: 24px 18px; }
+    .topo .logo { width: 160px; }
+    .cartao { padding: 32px 22px 28px; }
+    .cartao h1 { font-size: 38px; }
+    .rodape { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .lema { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
