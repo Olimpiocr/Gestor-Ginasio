@@ -1,0 +1,206 @@
+/* Página inicial (depois do login) · Aurum Athletic Club */
+:root {
+    --aurum-navy: #1F2A44;
+    --aurum-warm-beige: #E8DCC8;
+    --aurum-soft-gold: #C6A75E;
+    --aurum-navy-900: #141B2D;
+    --aurum-navy-700: #2E3B5C;
+    --aurum-beige-50: #F7F2EA;
+    --aurum-gold-300: #DCC68F;
+
+    --aurum-font-display: 'Antonio', sans-serif;
+    --aurum-font-serif: 'Marcellus', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+
+.pagina-home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    font-family: var(--aurum-font-serif);
+    background:
+        linear-gradient(90deg, rgba(20, 27, 45, .9) 0%, rgba(20, 27, 45, .6) 40%, rgba(20, 27, 45, .2) 75%, rgba(20, 27, 45, .35) 100%),
+        linear-gradient(0deg, rgba(20, 27, 45, .85) 0%, rgba(20, 27, 45, 0) 45%),
+        url('../img/fundo-home.jpg') 70% 30% / cover no-repeat,
+        var(--aurum-navy-900);
+}
+
+/* ---------- Barra superior ---------- */
+.barra {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 28px 64px;
+}
+
+.marca img { width: 185px; height: auto; display: block; }
+
+.menu { display: flex; gap: 40px; }
+.menu a {
+    position: relative;
+    padding: 6px 0;
+    font-family: var(--aurum-font-display);
+    font-size: 15px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+}
+.menu a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--aurum-soft-gold);
+    transform: scaleX(0);
+    transition: transform .2s;
+}
+.menu a:hover { color: var(--aurum-gold-300); }
+.menu a:hover::after, .menu a:focus-visible::after { transform: scaleX(1); }
+.menu a:focus-visible { outline: none; color: var(--aurum-gold-300); }
+
+/* ---------- Avatar e menu da conta ---------- */
+.conta { justify-self: end; position: relative; }
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--aurum-soft-gold);
+    color: var(--aurum-navy);
+    font: 600 18px var(--aurum-font-display);
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+.avatar::-webkit-details-marker { display: none; }
+.avatar:hover { background: var(--aurum-gold-300); }
+.avatar:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.conta-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    z-index: 10;
+    min-width: 260px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(31, 42, 68, .92);
+    border: 1px solid rgba(232, 220, 200, .25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+.conta-menu p { margin: 0; }
+.conta-nome { font-size: 17px; }
+.conta-detalhe { margin-top: 4px !important; font-size: 13px; color: var(--aurum-warm-beige); word-break: break-all; }
+.conta-menu button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    border: 1px solid rgba(232, 220, 200, .5);
+    border-radius: 8px;
+    background: none;
+    color: #fff;
+    font: 15px var(--aurum-font-display);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.conta-menu button:hover { border-color: var(--aurum-soft-gold); color: var(--aurum-gold-300); }
+
+/* ---------- Hero ---------- */
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 64px 72px;
+    max-width: 900px;
+}
+
+.eyebrow {
+    margin: 0 0 30px;
+    font-size: 15px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--aurum-soft-gold);
+}
+
+.hero h1 {
+    margin: 0;
+    font-family: var(--aurum-font-display);
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: .92;
+    text-transform: uppercase;
+}
+
+.intro {
+    max-width: 500px;
+    margin: 24px 0 36px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--aurum-beige-50);
+}
+
+.acoes { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    height: 50px;
+    padding: 0 28px;
+    border-radius: 2px;
+    font: 600 17px var(--aurum-font-display);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color .2s, color .2s, border-color .2s;
+}
+.botao svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.botao:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.botao-dourado { background: var(--aurum-soft-gold); color: var(--aurum-navy); }
+.botao-dourado:hover { background: var(--aurum-gold-300); }
+
+.botao-contorno { border: 1px solid rgba(255, 255, 255, .85); color: #fff; }
+.botao-contorno:hover { border-color: var(--aurum-soft-gold); color: var(--aurum-gold-300); }
+
+/* ---------- Ecrãs mais pequenos ---------- */
+@media (max-width: 1000px) {
+    .barra { grid-template-columns: auto 1fr; row-gap: 18px; }
+    .menu { grid-column: 1 / -1; grid-row: 2; gap: 24px; flex-wrap: wrap; }
+    .conta { grid-column: 2; grid-row: 1; }
+}
+
+@media (max-width: 640px) {
+    .barra { padding: 20px; }
+    .marca img { width: 150px; }
+    .menu { gap: 16px; }
+    .menu a { font-size: 14px; }
+    .hero { padding: 40px 20px 48px; }
+    .eyebrow { margin-bottom: 18px; }
+    .intro { font-size: 16px; }
+    .pagina-home { background-position: 0 0, 0 0, 65% 30%, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
